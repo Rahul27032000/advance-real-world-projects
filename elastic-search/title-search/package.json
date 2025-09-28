@@ -1,0 +1,27 @@
+{
+  "name": "title-search",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@elastic/elasticsearch": "^8.19.1",
+    "@faker-js/faker": "^10.0.0",
+    "@fastify/cors": "^11.1.0",
+    "@fastify/rate-limit": "^10.3.0",
+    "dotenv": "^17.2.2",
+    "faker": "^6.6.6",
+    "fastify": "^5.6.1",
+    "from": "^0.1.7",
+    "import": "^0.0.6",
+    "nodemon": "^3.1.10"
+  }
+}

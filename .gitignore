@@ -1,0 +1,60 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+.pnpm-debug.log
+
+# Env & Secrets
+.env
+.env.* 
+*.local
+
+# Logs
+logs
+*.log
+*.out
+*.err
+
+# Build outputs
+dist/
+build/
+.cache/
+.next/
+.nuxt/
+out/
+tmp/
+temp/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# IDE / Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Coverage / Testing
+coverage/
+.nyc_output/
+.jest/
+
+# Docker / Compose
+docker-compose.override.yml
+*.pid
+*.seed
+
+# Misc
+*.tgz
+*.zip
+*.tar
+*.gz
+
+# Ignore nested project dependencies too
+**/node_modules/
+**/.env

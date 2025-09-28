@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Search Autocomplete</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 0;
+      border: 1px solid #ccc;
+      max-width: 100%;
+    }
+    li {
+      padding: 8px 10px;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+    }
+    li:hover {
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Search Videos</h2>
+<input type="text" id="searchInput" placeholder="Type to search..." autocomplete="off">
+<ul id="results"></ul>
+
+<script>
+  const searchInput = document.getElementById('searchInput');
+  const resultsList = document.getElementById('results');
+
+  searchInput.addEventListener('input', async () => {
+    const query = searchInput.value.trim();
+    if (!query) {
+      resultsList.innerHTML = '';
+      return;
+    }
+
+    try {
+      // Call your Node.js backend endpoint
+      const res = await fetch(`http://localhost:3000/api/v1/search?q=${encodeURIComponent(query)}`);
+      const data = await res.json();
+
+      resultsList.innerHTML = '';
+      data.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item.title;
+        resultsList.appendChild(li);
+      });
+    } catch (err) {
+      console.error('Search error:', err);
+    }
+  });
+</script>
+
+</body>
+</html>
